@@ -10,18 +10,23 @@ return {
     end,
   },
   {'nvim-telescope/telescope.nvim', 
-  config=function()
-    local builtin = require('telescope.builtin')
-    vim.keymap.set('n', '<leader>pf', builtin.find_files, {})
-    vim.keymap.set('n', '<C-p>', builtin.git_files, {})
-    vim.keymap.set('n', '<leader>ps', function()
-      builtin.grep_string({search = vim.fn.input("Grep > ")})
-    end)
-  end
+  -- config=function()
+    -- local builtin = require('telescope.builtin')
+    -- vim.keymap.set('n', '<leader>pf', builtin.find_files, {})
+    -- vim.keymap.set('n', '<C-p>', builtin.git_files, {})
+    -- vim.keymap.set('n', '<leader>ps', function()
+      -- builtin.grep_string({search = vim.fn.input("Grep > ")})
+    -- end)
+  -- end
   },
   {"mason-org/mason.nvim", opts = {}},
   {'nvim-treesitter/nvim-treesitter',
     lazy = false,
     build = ':TSUpdate'
+  },
+  {
+    "ThePrimeagen/harpoon",
+    branch = "harpoon2",
+    dependencies = { "nvim-lua/plenary.nvim" }
   }
 }

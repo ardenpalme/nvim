@@ -27,8 +27,6 @@ vim.opt.tabstop = 2
 vim.opt.shiftwidth = 2
 vim.opt.expandtab = true
 
-vim.keymap.set("n", "<leader>pv", function() vim.cmd("Ex") end)
-vim.api.nvim_set_keymap('i', '<RightMouse>', '<Esc>"+pa', { noremap = true })  -- Paste in insert mode
 
 -- Setup lazy.nvim
 require("lazy").setup({
