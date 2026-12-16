@@ -20,9 +20,13 @@ return {
   -- end
   },
   {"mason-org/mason.nvim", opts = {}},
-  {'nvim-treesitter/nvim-treesitter',
-    lazy = false,
-    build = ':TSUpdate'
+  {
+      "mason-org/mason-lspconfig.nvim",
+      opts = {},
+      dependencies = {
+          { "mason-org/mason.nvim", opts = {} },
+          "neovim/nvim-lspconfig",
+      },
   },
   {
     "ThePrimeagen/harpoon",

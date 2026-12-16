@@ -18,3 +18,13 @@ vim.keymap.set('n', '<C-p>', builtin.git_files, {})
 vim.keymap.set('n', '<leader>ps', function()
 	builtin.grep_string({search = vim.fn.input("Grep > ")})
 end)
+
+-- BEGIN Claude Sonnet 5.5. -- 
+vim.keymap.set("n", "<leader>xx", function()
+  vim.diagnostic.setqflist({ open = true })
+end, { desc = "Diagnostics -> quickfix" })
+vim.keymap.set("n", "<leader>xe", function()
+  vim.diagnostic.setqflist({ open = true, severity = vim.diagnostic.severity.ERROR })
+end, { desc = "Errors -> quickfix" })
+-- END Claude Sonnet 5.5. -- 
+
